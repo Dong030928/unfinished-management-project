@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <script src='https://cdn.bootcdn.net/ajax/libs/axios/0.21.1/axios.js'></script>
+  <button id="btn">点我测试</button>
+  <input type="file" name="file" id="fileIpt">
+  <!-- <a href="/import/template">点我下载模板</a> -->
+  <a href="/images/coverImage/16632512319800.3c4987be50555.png">点我跳转</a>
+  <script>
+    btn.addEventListener('click', async () => {
+      // let formData = new FormData()
+
+      // formData.append(fileIpt.name, fileIpt.files[0])
+      // // 课程名称 
+      // formData.append("courseName", '角色原画进阶班')
+
+      // // 课程描述 
+      // formData.append("description", '随便给个描述')
+
+      const { data } = await axios({
+        method: 'POST',
+        url: '/article/deleteArticle',
+        data: {
+          // 被删项
+          _id: "63286a2f49f3b9d8dfa443af"
+
+        }
+
+      })
+      console.log(data)
+
+
+      // const { data } = await axios({
+      //   method: 'GET',
+      //   url: '/course/courseList',
+      //   params: {
+      //     currentPage: 1,
+      //     pageSize: 10
+      //   }
+      // })
+      // console.log(data)
+    })
+  </script>
+</body>
+
+</html>
